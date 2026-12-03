@@ -14,7 +14,10 @@ pub struct Move {
     pub multihit: MultiHit,
     pub drain: Option<Fraction>,
     pub recoil: Option<Fraction>,
-    pub secondary: Option<Secondary>,
+    /// PS's `secondaries`, as whether there are any: a single `secondary`
+    /// counts, and so do the several of a move that has no `secondary`
+    /// (the elemental fangs, Triple Arrows).
+    pub secondaries: bool,
     /// PS's `basePowerCallback`.
     pub has_base_power_callback: bool,
     /// PS's `damage || damageCallback`: fixed or computed damage.
@@ -60,6 +63,3 @@ pub struct Fraction {
     pub num: u8,
     pub den: u8,
 }
-/// The move has a secondary effect; what it is, the generator does not read.
-#[derive(Copy, Clone, Debug, PartialEq, Eq)]
-pub struct Secondary;

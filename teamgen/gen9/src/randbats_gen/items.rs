@@ -189,7 +189,9 @@ pub fn get_priority_item<R: Decide>(
             ),
         );
     }
-    if moves.contains(&MoveId::Dragondance) && is_doubles {
+    if moves.contains(&MoveId::Dragondance) && is_doubles
+        && !moves.contains(&MoveId::Scaleshot)
+    {
         return Some(ItemId::Clearamulet);
     }
     if counter.get(CounterKey::Skilllink) > 0 && ability != AbilityId::Skilllink

@@ -399,7 +399,7 @@ fn moves_data(entries: &[Value]) -> String {
         b,
         "Move {{ id: MoveId::None, name: \"(no move)\", typ: Type::Typeless, category: MoveCategory::Status, \
          base_power: 0, accuracy: Accuracy::AlwaysHits, priority: 0, flags: MoveFlags::empty(), \
-         multihit: MultiHit::None, drain: None, recoil: None, secondary: None, \
+         multihit: MultiHit::None, drain: None, recoil: None, secondaries: false, \
          has_base_power_callback: false, set_damage: false }},"
     )
         .unwrap();
@@ -435,11 +435,11 @@ fn moves_data(entries: &[Value]) -> String {
             b,
             "Move {{ id: MoveId::{}, name: {:?}, typ: Type::{}, category: MoveCategory::{category}, base_power: {}, \
              accuracy: {accuracy}, priority: {}, flags: {flags}, multihit: {multihit}, drain: {}, recoil: {}, \
-             secondary: {}, has_base_power_callback: {}, set_damage: {} }},",
+             secondaries: {}, has_base_power_callback: {}, set_damage: {} }},",
             variant(str_of(& e["id"])), str_of(& e["name"]), dex_type(str_of(&
             e["type"])), int(& e["basePower"]), int(& e["priority"]), fraction(&
-            e["drain"]), fraction(& e["recoil"]), if e["secondary"] == true {
-            "Some(Secondary)" } else { "None" }, e["hasBasePowerCallback"] == true,
+            e["drain"]), fraction(& e["recoil"]), e["secondaries"] == true,
+            e["hasBasePowerCallback"] == true,
             e["setDamage"] == true,
         )
             .unwrap();

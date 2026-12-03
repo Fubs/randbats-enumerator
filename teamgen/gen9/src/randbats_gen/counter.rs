@@ -343,7 +343,7 @@ pub fn query_moves(
                 counter.add(CounterKey::Priority);
             }
         }
-        if mv.secondary.is_some() {
+        if mv.secondaries {
             counter.add(CounterKey::Sheerforce);
         }
         match mv.accuracy {

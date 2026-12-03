@@ -79,16 +79,14 @@ pub fn run_enforcement_checker(
             counter.get(CounterKey::Poison) == 0
         }
         Type::Psychic => {
-            if (is_doubles || species == SpeciesId::Bruxish)
-                && move_pool.contains(&MoveId::Psychicfangs)
-            {
+            if is_doubles && move_pool.contains(&MoveId::Psychicfangs) {
                 return true;
             }
             if species == SpeciesId::Hoopaunbound && move_pool.contains(&MoveId::Psychic)
             {
                 return true;
             }
-            if [Type::Dark, Type::Steel, Type::Water].iter().any(|m| types.contains(m)) {
+            if [Type::Dark, Type::Steel].iter().any(|m| types.contains(m)) {
                 return false;
             }
             counter.get(CounterKey::Psychic) == 0
@@ -353,7 +351,7 @@ pub fn cull_move_pool(
             &[MoveId::Direclaw, MoveId::Poisonjab, MoveId::Sludgebomb],
         ),
         (&[MoveId::Aurasphere], &[MoveId::Focusblast]),
-        (&[MoveId::Closecombat], &[MoveId::Drainpunch]),
+        (&[MoveId::Closecombat], &[MoveId::Drainpunch, MoveId::Thunderouskick]),
         (&[MoveId::Dragonpulse, MoveId::Spacialrend], &[MoveId::Dracometeor]),
         (&[MoveId::Dragonclaw], &[MoveId::Outrage]),
         (&[MoveId::Heavyslam], &[MoveId::Flashcannon]),
@@ -579,6 +577,9 @@ pub fn random_moveset<R: Decide>(
     }
     if species == SpeciesId::Smeargle && move_pool.contains(&MoveId::Spore) {
         add!(MoveId::Spore);
+    }
+    if species == SpeciesId::Qwilfish && move_pool.contains(&MoveId::Flipturn) {
+        add!(MoveId::Flipturn);
     }
     if matches!(role, RoleId::BulkyAttacker | RoleId::BulkySetup | RoleId::Wallbreaker)
         || PRIORITY_POKEMON.contains(&species)

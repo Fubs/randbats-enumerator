@@ -17,9 +17,11 @@ use super::{
 };
 /// Maximum team size in singles.
 pub const MAX_TEAM_SIZE: usize = 6;
-/// PS's `limitFactor`: `Math.round(maxTeamSize / 6) || 1` — always 1
-/// at the singles team size.
-const LIMIT_FACTOR: u32 = 1;
+/// PS's `limit`: `Math.max(1, Math.round(base * maxTeamSize / 6))` — `base`
+/// itself at the singles team size.
+const fn limit(base: u32) -> u32 {
+    base
+}
 /// PS's `RandomTeamsTypes.TeamDetails`: what the members accepted so far
 /// bring (weather, hazards, hazard removal, screens, a status cure, a Tera
 /// Blast user), which `randomSet` and its helpers read. `Hash` and `Ord`
@@ -269,18 +271,18 @@ impl TeamGenState {
             return false;
         }
         let types = species.data().types;
-        if self.type_count.get(types.0) >= 2 * LIMIT_FACTOR
-            || types.1.is_some_and(|t| self.type_count.get(t) >= 2 * LIMIT_FACTOR)
+        if self.type_count.get(types.0) >= limit(2)
+            || types.1.is_some_and(|t| self.type_count.get(t) >= limit(2))
         {
             return false;
         }
         let (weak, double_weak) = weakness_masks(types);
-        if self.type_weaknesses.any_at_least(weak, 3 * LIMIT_FACTOR)
-            || self.type_double_weaknesses.any_at_least(double_weak, LIMIT_FACTOR)
+        if self.type_weaknesses.any_at_least(weak, limit(3))
+            || self.type_double_weaknesses.any_at_least(double_weak, limit(1))
         {
             return false;
         }
-        if self.type_weaknesses.get(Type::Fire) >= 3 * LIMIT_FACTOR
+        if self.type_weaknesses.get(Type::Fire) >= limit(3)
             && type_score_against(Type::Fire, types) == 0
             && super::species_ability_pool(species)
                 .iter()
@@ -289,12 +291,12 @@ impl TeamGenState {
             return false;
         }
         if weak_to_freeze_dry(species)
-            && self.freeze_dry_weakness_count >= 4 * LIMIT_FACTOR
+            && self.freeze_dry_weakness_count >= limit(4)
         {
             return false;
         }
         let entry_level = species.randbats_entry().map(|e| e.level).unwrap_or(80);
-        if entry_level == 100 && self.num_max_level_pokemon >= LIMIT_FACTOR {
+        if entry_level == 100 && self.num_max_level_pokemon >= limit(1) {
             return false;
         }
         get_pokemon_compatibility(species, self.species())

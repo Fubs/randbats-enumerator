@@ -118,7 +118,7 @@ function moves(dex, toID) {
       multihit: m.multihit || null,
       drain: m.drain || null,
       recoil: m.recoil || null,
-      secondary: !!m.secondary,
+      secondaries: !!m.secondaries,
       hasBasePowerCallback: !!m.basePowerCallback,
       setDamage: !!(m.damage || m.damageCallback),
       // Read by PS's generator, not by the port (no set it reaches turns on
